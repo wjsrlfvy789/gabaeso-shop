@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가배소 — 매일 갓 볶은 원두</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1B140F;
+    --surface: #241A13;
+    --surface-2: #2E2117;
+    --line: #3D2E22;
+    --cream: #F3EAD9;
+    --muted: #B7A38C;
+    --gold: #E5A238;
+    --gold-dim: #8A6A2A;
+    --sage: #77896A;
+    --radius: 4px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+  }
+  h1, h2, h3, .display{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .mono{ font-family: 'IBM Plex Mono', monospace; }
+  a{ color: inherit; }
+  img, svg{ display:block; max-width:100%; }
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(27,20,15,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 0;
+  }
+  .logo{
+    font-size: 22px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{ color: var(--gold); }
+  .nav-links{
+    display:flex; gap:28px; list-style:none; margin:0; padding:0;
+    font-size: 14px; color: var(--muted);
+  }
+  .nav-links a{ text-decoration:none; transition: color .15s; }
+  .nav-links a:hover{ color: var(--cream); }
+  .cart-btn{
+    display:flex; align-items:center; gap:8px;
+    background: none; border: 1px solid var(--line);
+    color: var(--cream); padding: 9px 14px; border-radius: var(--radius);
+    cursor:pointer; font-family:'Inter'; font-size:14px;
+    transition: border-color .15s, background .15s;
+  }
+  .cart-btn:hover{ border-color: var(--gold); background: var(--surface); }
+  .cart-count{
+    background: var(--gold); color: #241A13; font-weight:600;
+    font-size:12px; min-width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono';
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 88px 0 100px;
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items:center;
+  }
+  .eyebrow{
+    color: var(--gold); font-family:'IBM Plex Mono'; font-size:12px;
+    letter-spacing: 0.12em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background: var(--gold-dim); }
+  .hero h1{
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.12;
+    margin: 0 0 22px;
+  }
+  .hero p{
+    color: var(--muted); font-size: 16px; max-width: 46ch; margin: 0 0 32px;
+  }
+  .cta-row{ display:flex; gap:14px; }
+  .btn-primary{
+    background: var(--gold); color:#241A13; border:none;
+    padding: 14px 24px; border-radius: var(--radius); font-weight:600;
+    font-size:15px; cursor:pointer; text-decoration:none; display:inline-block;
+    transition: transform .15s, background .15s;
+  }
+  .btn-primary:hover{ background:#f0ae47; transform: translateY(-1px); }
+  .btn-ghost{
+    background:none; color: var(--cream); border:1px solid var(--line);
+    padding: 14px 24px; border-radius: var(--radius); font-size:15px;
+    cursor:pointer; text-decoration:none; display:inline-block;
+    transition: border-color .15s;
+  }
+  .btn-ghost:hover{ border-color: var(--muted); }
+
+  .hero-art{
+    aspect-ratio: 1/1;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-art::before{
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(circle at 30% 20%, rgba(229,162,56,0.12), transparent 60%);
+  }
+
+  /* ---------- Section heading ---------- */
+  .section{ padding: 70px 0; border-top: 1px solid var(--line); }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom: 40px; gap: 24px; flex-wrap:wrap;
+  }
+  .section-head h2{ font-size: 30px; margin:0 0 8px; }
+  .section-head p{ color: var(--muted); font-size:14px; margin:0; max-width:44ch; }
+
+  /* ---------- Product grid ---------- */
+  .grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  }
+  .card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px;
+    position: relative;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .stamp{
+    position:absolute; top:16px; right:16px;
+    transform: rotate(6deg);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    font-family:'IBM Plex Mono'; font-size: 10px;
+    padding: 3px 7px; border-radius: 3px;
+    letter-spacing:0.04em;
+    opacity: 0.85;
+  }
+  .origin-tag{
+    display:inline-flex; align-self:flex-start;
+    background: var(--surface-2); color: var(--sage);
+    font-family:'IBM Plex Mono'; font-size:11px;
+    padding: 4px 9px; border-radius: 3px;
+    border: 1px solid var(--line);
+  }
+  .card h3{ font-size:19px; margin:0; }
+  .card .desc{ color: var(--muted); font-size:13px; margin:0; min-height: 36px; }
+  .roast-meter{ display:flex; align-items:center; gap: 8px; font-size:11px; color: var(--muted); }
+  .dots{ display:flex; gap:4px; }
+  .dots span{ width:6px; height:6px; border-radius:50%; background: var(--line); }
+  .dots span.on{ background: var(--gold); }
+  .card-foot{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top: 6px; padding-top: 14px; border-top: 1px dashed var(--line);
+  }
+  .price{ font-family:'IBM Plex Mono'; font-size:16px; }
+  .add-btn{
+    background:none; border:1px solid var(--gold-dim); color: var(--gold);
+    padding: 8px 14px; border-radius: var(--radius); font-size:13px;
+    cursor:pointer; font-family:'Inter'; font-weight:500;
+    transition: background .15s, color .15s;
+  }
+  .add-btn:hover{ background: var(--gold); color:#241A13; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 44px 0;
+    display:flex; justify-content:space-between; align-items:center;
+    color: var(--muted); font-size: 13px; flex-wrap:wrap; gap:12px;
+  }
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background: rgba(0,0,0,0.5);
+    opacity:0; pointer-events:none; transition: opacity .2s;
+    z-index: 90;
+  }
+  .overlay.show{ opacity:1; pointer-events:auto; }
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width: 380px; max-width: 92vw;
+    background: var(--surface); border-left:1px solid var(--line);
+    transform: translateX(100%); transition: transform .25s ease;
+    z-index: 91; display:flex; flex-direction:column;
+  }
+  .drawer.show{ transform: translateX(0); }
+  .drawer-head{
+    padding: 22px 22px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .drawer-head h3{ margin:0; font-size:18px; }
+  .close-btn{ background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; }
+  .drawer-body{ flex:1; overflow-y:auto; padding: 18px 22px; display:flex; flex-direction:column; gap:16px; }
+  .empty-cart{ color: var(--muted); font-size:14px; text-align:center; margin-top:40px; }
+  .cart-item{ display:flex; gap:12px; align-items:flex-start; padding-bottom:16px; border-bottom:1px solid var(--line); }
+  .cart-item-info{ flex:1; }
+  .cart-item-info h4{ margin:0 0 4px; font-size:14px; font-weight:600; }
+  .cart-item-info .origin-tag{ font-size:10px; padding:2px 6px; }
+  .qty-row{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .qty-btn{
+    width:22px; height:22px; border-radius:4px; border:1px solid var(--line);
+    background:none; color:var(--cream); cursor:pointer; font-size:13px; line-height:1;
+  }
+  .qty-btn:hover{ border-color: var(--gold); }
+  .remove-btn{ background:none; border:none; color: var(--muted); font-size:12px; cursor:pointer; text-decoration:underline; }
+  .drawer-foot{ padding: 20px 22px; border-top:1px solid var(--line); }
+  .total-row{ display:flex; justify-content:space-between; font-size:15px; margin-bottom:16px; }
+  .total-row span:last-child{ font-family:'IBM Plex Mono'; color: var(--gold); }
+  .checkout-btn{ width:100%; }
+
+  @media (max-width: 860px){
+    .hero{ grid-template-columns: 1fr; padding-top: 56px; }
+    .hero-art{ order:-1; aspect-ratio: 16/9; }
+    .grid{ grid-template-columns: repeat(2, 1fr); }
+    .nav-links{ display:none; }
+  }
+  @media (max-width: 520px){
+    .grid{ grid-template-columns: 1fr; }
+    .wrap{ padding: 0 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="dot">●</span> 가배소</div>
+    <ul class="nav-links">
+      <li><a href="#products">원두</a></li>
+      <li><a href="#about">이야기</a></li>
+      <li><a href="#footer">문의</a></li>
+    </ul>
+    <button class="cart-btn" id="openCart">
+      장바구니 <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <div class="eyebrow">Small batch roastery</div>
+    <h1>매일 갓 볶은<br>원두를 만나다</h1>
+    <p>주문이 들어온 날 로스팅해서 보내는 작은 로스터리, 가배소입니다. 산지와 로스팅 날짜를 원두 봉투마다 정직하게 적어 보내드려요.</p>
+    <div class="cta-row">
+      <a href="#products" class="btn-primary">원두 보러가기</a>
+      <a href="#about" class="btn-ghost">가배소 이야기</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg width="220" height="220" viewBox="0 0 220 220" fill="none">
+      <circle cx="80" cy="90" r="26" fill="#3D2E22"/>
+      <circle cx="80" cy="90" r="26" fill="none" stroke="#E5A238" stroke-width="1" stroke-dasharray="3 3"/>
+      <ellipse cx="80" cy="90" rx="10" ry="20" fill="#241A13"/>
+      <circle cx="130" cy="130" r="34" fill="#3D2E22"/>
+      <circle cx="130" cy="130" r="34" fill="none" stroke="#E5A238" stroke-width="1" stroke-dasharray="3 3"/>
+      <ellipse cx="130" cy="130" rx="13" ry="26" fill="#241A13"/>
+      <circle cx="150" cy="65" r="18" fill="#3D2E22"/>
+      <ellipse cx="150" cy="65" rx="7" ry="14" fill="#241A13"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>이번 주 원두</h2>
+        <p>산지, 고도, 가공 방식이 다른 네 가지 원두를 준비했어요. 로스팅 정도는 점으로 표시했습니다.</p>
+      </div>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap" style="max-width:640px;">
+    <h2 style="font-size:26px;">가배(珈琲) 이야기</h2>
+    <p style="color:var(--muted); font-size:15px;">'가배'는 커피를 뜻하는 옛 우리말입니다. 가배소는 그 이름처럼, 유행보다는 원두 본연의 맛에 집중하는 작은 로스터리예요. 매주 산지를 바꿔가며 소량만 볶고, 볶은 지 2주 안에 모두 판매합니다.</p>
+  </div>
+</section>
+
+<footer class="wrap" id="footer">
+  <div>가배소 · 서울 · hello@gabaeso.kr</div>
+  <div>매일 오전 10시 – 오후 7시</div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="장바구니">
+  <div class="drawer-head">
+    <h3>장바구니</h3>
+    <button class="close-btn" id="closeCart" aria-label="닫기">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>합계</span><span id="totalPrice">0원</span></div>
+    <button class="btn-primary checkout-btn" id="checkoutBtn">주문하기</button>
+  </div>
+</aside>
+
+<script>
+  const products = [
+    { id:1, name:'예가체프', origin:'에티오피아', desc:'꽃향과 산뜻한 산미, 밝은 여운', roast:2, price:16000, batch:'0712' },
+    { id:2, name:'우일라', origin:'콜롬비아', desc:'캐러멜 단맛과 균형 잡힌 바디감', roast:3, price:15000, batch:'0715' },
+    { id:3, name:'안티구아', origin:'과테말라', desc:'묵직한 초콜릿, 스모키한 여운', roast:4, price:17000, batch:'0709' },
+    { id:4, name:'AA', origin:'케냐', desc:'베리류의 강한 산미, 와인 같은 향', roast:2, price:18000, batch:'0718' },
+  ];
+
+  let cart = {}; // id -> qty
+
+  function dots(level){
+    let out = '';
+    for(let i=1;i<=5;i++){ out += `<span class="${i<=level?'on':''}"></span>`; }
+    return out;
+  }
+
+  function renderProducts(){
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = products.map(p => `
+      <div class="card">
+        <span class="stamp">ROAST · ${p.batch}</span>
+        <span class="origin-tag">${p.origin}</span>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="roast-meter">로스팅 <div class="dots">${dots(p.roast)}</div></div>
+        <div class="card-foot">
+          <span class="price">${p.price.toLocaleString()}원</span>
+          <button class="add-btn" data-id="${p.id}">담기</button>
+        </div>
+      </div>
+    `).join('');
+    grid.querySelectorAll('.add-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = Number(btn.dataset.id);
+        cart[id] = (cart[id]||0) + 1;
+        renderCart();
+        flashCount();
+      });
+    });
+  }
+
+  function flashCount(){
+    const el = document.getElementById('cartCount');
+    el.style.transform = 'scale(1.3)';
+    setTimeout(()=> el.style.transform = 'scale(1)', 150);
+  }
+
+  function renderCart(){
+    const body = document.getElementById('drawerBody');
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+    const countEl = document.getElementById('cartCount');
+    const totalCount = ids.reduce((sum,id)=> sum + cart[id], 0);
+    countEl.textContent = totalCount;
+
+    if(ids.length === 0){
+      body.innerHTML = `<div class="empty-cart">아직 담긴 원두가 없어요.</div>`;
+      document.getElementById('totalPrice').textContent = '0원';
+      return;
+    }
+
+    let total = 0;
+    body.innerHTML = ids.map(id=>{
+      const p = products.find(p=>p.id===Number(id));
+      const qty = cart[id];
+      total += p.price * qty;
+      return `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <span class="origin-tag">${p.origin}</span>
+            <h4 style="margin-top:6px;">${p.name}</h4>
+            <div class="qty-row">
+              <button class="qty-btn" data-action="dec" data-id="${p.id}">−</button>
+              <span class="mono" style="font-size:13px;">${qty}</span>
+              <button class="qty-btn" data-action="inc" data-id="${p.id}">+</button>
+              <button class="remove-btn" data-action="remove" data-id="${p.id}">삭제</button>
+            </div>
+          </div>
+          <span class="price">${(p.price*qty).toLocaleString()}원</span>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('totalPrice').textContent = total.toLocaleString() + '원';
+
+    body.querySelectorAll('button[data-action]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        if(action==='inc') cart[id]++;
+        if(action==='dec') cart[id] = Math.max(0, cart[id]-1);
+        if(action==='remove') cart[id] = 0;
+        renderCart();
+      });
+    });
+  }
+
+  function openDrawer(){
+    document.getElementById('drawer').classList.add('show');
+    document.getElementById('overlay').classList.add('show');
+  }
+  function closeDrawer(){
+    document.getElementById('drawer').classList.remove('show');
+    document.getElementById('overlay').classList.remove('show');
+  }
+
+  document.getElementById('openCart').addEventListener('click', openDrawer);
+  document.getElementById('closeCart').addEventListener('click', closeDrawer);
+  document.getElementById('overlay').addEventListener('click', closeDrawer);
+  document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+    const total = document.getElementById('totalPrice').textContent;
+    if(total === '0원'){ alert('장바구니가 비어있어요.'); return; }
+    alert('주문이 접수되었습니다. 총 ' + total + ' 결제 예정입니다.\n(예시 페이지이므로 실제 결제는 진행되지 않아요)');
+    cart = {};
+    renderCart();
+    closeDrawer();
+  });
+
+  renderProducts();
+  renderCart();
+</script>
+
+</body>
+</html>
